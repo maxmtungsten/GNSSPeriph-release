@@ -332,6 +332,10 @@ void AP_Periph_FW::update()
     }
 
     can_update();
+
+#ifdef HAL_PERIPH_UBX_TEE_PORT
+    ubx_tee_update();
+#endif
 }
 
 #ifdef HAL_PERIPH_LISTEN_FOR_SERIAL_UART_REBOOT_CMD_PORT
