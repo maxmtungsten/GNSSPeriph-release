@@ -62,6 +62,7 @@ public:
         k_param_gps_type,
         k_param_can2_force_en,
         k_param_flash_fastboot,
+        k_param_ubx_tee,
     };
 
     AP_Int16 format_version;
@@ -111,6 +112,9 @@ public:
     AP_Int8 gps_safeboot;
     AP_Int8 gps_type;
     AP_Int8 can2_force_en;
+#ifdef HAL_PERIPH_UBX_TEE_PORT
+    AP_Int8 ubx_tee;
+#endif
     Parameters() {}
 };
 

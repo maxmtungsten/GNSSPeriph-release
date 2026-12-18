@@ -242,6 +242,15 @@ const AP_Param::Info AP_Periph_FW::var_info[] = {
     // @User: Standard
     GSCALAR(can2_force_en, "CAN2_FORCE_EN", 0),
 #endif
+
+#ifdef HAL_PERIPH_UBX_TEE_PORT
+    // @Param: SER_UBX_TEE
+    // @DisplayName: Copy UBX messages to external serial port
+    // @Description: Copies NAV-PVT, SEC-SIG and MON-RF from the GPS to the external serial port (output only, 115200 baud) while the GPS is used over DroneCAN. No effect when SER_I2C_MODE is 1.
+    // @Values: 0:Disabled, 1:Enabled
+    // @User: Advanced
+    GSCALAR(ubx_tee, "SER_UBX_TEE", 0),
+#endif
     AP_VAREND
 };
 

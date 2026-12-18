@@ -58,6 +58,9 @@ define HAL_GPS_SERIAL_PASSTHROUGH 3
 
 define AP_UART_MONITOR_ENABLED 1
 
+# one-way copy of selected UBX messages to the external serial port (SER_UBX_TEE)
+define HAL_PERIPH_UBX_TEE_PORT 0
+
 PA13 JTMS-SWDIO SWD
 PA14 JTCK-SWCLK SWD
 

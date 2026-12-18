@@ -196,6 +196,21 @@ public:
     uint8_t ak09916_transfer_reg;
 #endif
 
+#ifdef HAL_PERIPH_UBX_TEE_PORT
+    // one-way copy of selected UBX messages to the external serial port
+    void ubx_tee_update();
+    struct {
+        ByteBuffer *buffer;
+        uint32_t last_poll_ms;
+        uint16_t state;      // bytes of the current frame held in frame[]
+        uint16_t frame_len;  // total length of the current frame
+        uint16_t skip;       // bytes still to discard
+        bool attached;
+        bool announced;
+        uint8_t frame[256];
+    } ubx_tee;
+#endif
+
     static AP_Periph_FW *_singleton;
 
     enum class DebugOptions {
